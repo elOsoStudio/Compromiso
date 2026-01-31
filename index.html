@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compromiso de Seguridad - Estafeta</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root { --primary: #e30613; --dark: #1e272e; --text: #2f3542; }
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .card { max-width: 500px; width: 100%; background: white; padding: 40px; border-radius: 2px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 10px solid var(--primary); }
+        .logo { width: 140px; display: block; margin: 0 auto 30px; }
+        h2 { color: var(--dark); text-align: center; font-size: 1.4em; letter-spacing: 1px; margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .intro-text { font-size: 0.95em; color: var(--text); line-height: 1.6; margin-bottom: 25px; text-align: justify; }
+        .highlight-box { background: #f9f9f9; padding: 20px; border: 1px solid #eee; margin-bottom: 25px; }
+        .highlight-box strong { display: block; margin-bottom: 10px; color: var(--primary); font-size: 0.85em; text-transform: uppercase; }
+        .highlight-box p { margin: 5px 0; font-size: 0.9em; font-weight: 500; color: #444; }
+        input { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; font-size: 16px; background: #fdfdfd; }
+        input:focus { border-color: var(--primary); outline: none; background: #fff; }
+        button { width: 100%; background: var(--dark); color: white; padding: 18px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 1em; transition: 0.3s; margin-top: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        button:hover { background: var(--primary); }
+        .legal-note { text-align: center; font-size: 0.7em; color: #aaa; margin-top: 25px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Logo_de_Estafeta.svg" alt="Estafeta" class="logo">
+    <h2>PACTO POR LA VIDA Y LA SEGURIDAD</h2>
+    
+    <div class="intro-text">
+        Como profesional del volante, reconozco que mi unidad es una herramienta de servicio, pero también una responsabilidad ante la sociedad. Entiendo que la seguridad no es negociable y que mi integridad, la de mis compañeros y la de los ciudadanos depende de mis decisiones cada segundo detrás del volante.
+    </div>
+
+    <div class="highlight-box">
+        <strong>Mi Promesa de Valor:</strong>
+        <p>• Priorizar la vida sobre la urgencia.</p>
+        <p>• Eliminar el riesgo innecesario de la reversa.</p>
+        <p>• Ser un guardián de mi entorno en cada maniobra.</p>
+    </div>
+
+    <input type="text" id="nombre" placeholder="Nombre completo" required>
+    <input type="text" id="unidad" placeholder="Unidad" required>
+    
+    <button onclick="generarPDF()">FIRMAR COMPROMISO Y DESCARGAR ➔</button>
+    
+    <div class="legal-note">
+        Este documento representa un compromiso ético y profesional del colaborador con el programa de concienciación a la Seguridad Vial.
+    </div>
+</div>
+
+<script>
+    function generarPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const nombre = document.getElementById('nombre').value.toUpperCase();
+        const unidad = document.getElementById('unidad').value.toUpperCase();
+        const fecha = new Date().toLocaleDateString();
+
+        if(!nombre || !unidad) {
+            alert("Por favor, ingrese su nombre y unidad para formalizar el pacto.");
+            return;
+        }
+
+        // Estética del PDF
+        doc.setFillColor(30, 39, 46);
+        doc.rect(0, 0, 210, 20, 'F'); 
+        
+        doc.setFontSize(10);
+        doc.setTextColor(255, 255, 255);
+        doc.text("ESTAFETA MEXICANA - Programa Institucional de Seguridad Vial 2026", 105, 13, { align: "center" });
+
+        doc.setFontSize(22);
+        doc.setTextColor(227, 6, 19);
+        doc.setFont("helvetica", "bold");
+        doc.text("CARTA DE COMPROMISO", 105, 45, { align: "center" });
+
+        // Información de registro
+        doc.setFontSize(11);
+        doc.setTextColor(80, 80, 80);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Fecha de formalización: ${fecha}`, 20, 60);
+        doc.text(`Identificación de Unidad: ${unidad}`, 20, 67);
+
+        // Texto Profesional de impacto
+        doc.setFontSize(12);
+        doc.setTextColor(0, 0, 0);
+        const intro = `Yo, ${nombre}, en pleno uso de mis facultades y como colaborador consciente de mis funciones en Estafeta, hago el compromiso bajo los valores de Excelencia y Seguridad que rigen a nuestra empresa.`;
+        const sIntro = doc.splitTextToSize(intro, 170);
+        doc.text(sIntro, 20, 85);
+
+        doc.setFont("helvetica", "bold");
+        doc.text("DECLARO MI COMPROMISO CON LOS SIGUIENTES PILARES:", 20, 110);
+        
+        doc.setFontSize(11);
+        doc.setFont("helvetica", "normal");
+        const pilares = [
+            { t: "1. PREVENCIÓN ACTIVA:", d: "Planearé mis rutas con antelación para asegurar que cada entrada y salida de zona sea de frente. Reconozco que la mejor reversa es aquella que se evita mediante la inteligencia logística." },
+            { t: "2. PROTOCOLO DE VIDA (G.O.A.L.):", d: "En caso de una maniobra inevitable, acepto la responsabilidad de bajar de la unidad y verificar personalmente cada punto ciego. No moveré mi unidad basándome en suposiciones." },
+            { t: "3. CONCIENCIA DEL ENTORNO:", d: "Asumo el compromiso de proteger a los más vulnerables: peatones, ciclistas y mascotas. Mi prioridad absoluta es que todos, incluido yo, regresemos a casa sin novedades." },
+            { t: "4. AUTOCONTROL:", d: "No permitiré que la prisa o la presión operativa nublen mi juicio. Un minuto de paciencia salva una vida; un segundo de imprudencia puede cambiarla para siempre." }
+        ];
+
+        let yPos = 120;
+        pilares.forEach(p => {
+            doc.setFont("helvetica", "bold");
+            doc.text(p.t, 25, yPos);
+            doc.setFont("helvetica", "normal");
+            const sD = doc.splitTextToSize(p.d, 155);
+            doc.text(sD, 25, yPos + 7);
+            yPos += (sD.length * 6) + 10;
+        });
+
+        // Cierre
+        const cierre = "Firmo este documento como símbolo de mi profesionalismo y respeto por la vida.";
+        doc.setFont("helvetica", "italic");
+        doc.text(cierre, 105, 230, { align: "center" });
+
+        // Firmas
+        doc.setDrawColor(150, 150, 150);
+        doc.line(30, 260, 90, 260);
+        doc.setFont("helvetica", "bold");
+        doc.text("FIRMA", 60, 265, { align: "center" });
+
+        doc.line(120, 260, 180, 260);
+        doc.text("TESTIGO / OPERACIONES", 150, 265, { align: "center" });
+
+        // Guardar
+        doc.save(`Pacto_Seguridad_${nombre}.pdf`);
+    }
+</script>
+
+</body>
+</html>
